@@ -1,72 +1,72 @@
-# TypeScript Client-Server Project with uWebSockets.js
+# uWebSockets.js TypeScript example
 
-This is a simple client-server project implemented in TypeScript using the uWebSockets.js library. It demonstrates how to establish a WebSocket connection between a client and a server for real-time communication.
+[![CI](https://github.com/g4lb/uwebsockets/actions/workflows/ci.yml/badge.svg)](https://github.com/g4lb/uwebsockets/actions/workflows/ci.yml)
 
-## Prerequisites
+A small WebSocket server and client in TypeScript. The server uses [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js) and the client uses [ws](https://github.com/websockets/ws).
 
-- Node.js (version v16.14.2)
-- npm (version 8.5.0)
+## Quick start
 
-## Installation
+You need Node.js 22.18 or later, and git.
 
-1. Clone the repository or download the source code.
+```shell
+git clone https://github.com/g4lb/uwebsockets.git
+cd uwebsockets
+npm install
+npm run dev
+```
 
-2. Navigate to the project directory using a terminal.
+In a second terminal:
 
-3. Install the project dependencies by running the following command:
+```shell
+npm run client
+```
 
-   ```shell
-   npm install
-   ```
+The client prints:
 
-   This command will install the necessary dependencies specified in the package.json file.
+```
+Connected to the server
+Received message: Welcome to the server!
+Received message: You sent: Hello, server!
+```
 
-4. Build and install uWebSockets.js manually:
+Press `Ctrl + C` to stop either one.
 
-   Since uWebSockets.js is not available as an npm package by default, we need to install it manually. Follow the steps below:
+## Installing uWebSockets.js with npm 12
 
-   - Visit the uWebSockets.js GitHub repository: [https://github.com/uNetworking/uWebSockets.js](https://github.com/uNetworking/uWebSockets.js)
+uWebSockets.js is not in the npm registry. It is installed from GitHub:
 
-   - Clone or download the repository to your local machine.
+```shell
+npm install uNetworking/uWebSockets.js#v20.72.0
+```
 
-   - downloaded one of the official releases (I used the Latest v20.30.0).
+npm 12 blocks git dependencies by default, so this command fails with `EALLOWGIT`. To allow the git dependencies that your own `package.json` lists, add this line to the `.npmrc` file in your project:
 
-## Usage
+```ini
+allow-git=root
+```
 
-1. Start the server:
+This repository already has that file.
 
-   ```shell
-   node server/server.ts
-   ```
+## Scripts
 
-   The server will start running on port 8080.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Runs the server and restarts it when a file changes |
+| `npm run client` | Runs the example client |
+| `npm test` | Starts the server on a free port and tests it with a real client |
+| `npm run typecheck` | Checks the types |
+| `npm run build` | Compiles to `dist/` |
+| `npm start` | Runs the compiled server |
 
-2. Open a separate terminal window.
+Set `PORT` to change the server port (default `8080`). Set `URL` to change the address that the client connects to.
 
-3. Start the client:
+## Project structure
 
-   ```shell
-   node client/client.js
-   ```
+- `server/server.ts`: the WebSocket handlers
+- `server/main.ts`: starts the server
+- `client/client.ts`: the example client
+- `test/server.test.ts`: the end-to-end test
 
-   The client will establish a WebSocket connection with the server and exchange messages.
+## License
 
-4. Observe the logs in both the server and client terminals, showing the connection and message exchanges.
-
-5. To close the client or server, press `Ctrl + C` in the respective terminal.
-
-## Project Structure
-
-The project structure is as follows:
-
-- `server.ts`: Contains the server-side code for establishing a WebSocket server and handling client connections.
-
-- `client.js`: Contains the client-side code for connecting to the server and sending/receiving messages.
-
-- `package.json`: Defines the project's dependencies and scripts.
-
-## Dependencies
-
-The following dependencies are used in this project:
-
-- uWebSockets.js (installed manually): A WebSocket library for efficient real-time communication.
+[ISC](LICENSE). uWebSockets.js has its own license, Apache 2.0.

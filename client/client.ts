@@ -1,29 +1,21 @@
-const WebSocket = require('ws');
+import WebSocket from 'ws';
 
-const url = 'ws://localhost:8080';
-
-// Create a WebSocket connection
+const url = process.env.URL ?? 'ws://localhost:8080';
 const ws = new WebSocket(url);
 
-// Event: Connection established
 ws.on('open', () => {
   console.log('Connected to the server');
-  
-  // Send a message to the server
   ws.send('Hello, server!');
 });
 
-// Event: Message received from the server
 ws.on('message', (message) => {
   console.log('Received message:', message.toString());
 });
 
-// Event: Connection closed
 ws.on('close', (code, reason) => {
-  console.log('Connection closed:', code, reason);
+  console.log('Connection closed:', code, reason.toString());
 });
 
-// Event: Error occurred
 ws.on('error', (error) => {
   console.error('WebSocket error:', error);
 });

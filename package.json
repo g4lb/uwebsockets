@@ -1,18 +1,28 @@
 {
-  "name": "uwebsocket",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
+  "name": "uwebsockets-typescript-example",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TypeScript WebSocket client and server example built with uWebSockets.js",
+  "type": "module",
   "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^20.3.2"
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node --watch server/main.ts",
+    "client": "node client/client.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/server/main.js",
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
-    "ws": "^8.13.0"
+    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.72.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2"
   }
 }
