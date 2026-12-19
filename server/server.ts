@@ -1,33 +1,22 @@
-const uws = require('../uWebSockets.js-20.30.0/uws');
+import { App } from 'uWebSockets.js';
+import type { TemplatedApp } from 'uWebSockets.js';
 
-const port = 8080;
+const decoder = new TextDecoder();
 
-// Create a WebSocket server
-const app = uws.App();
-
-// Handle incoming WebSocket connections
-app.ws('/*', {
-  open: (ws) => {
-    console.log('A client connected');
-    ws.send('Welcome to the server!');
-  },
-  message: (ws, message) => {
-    // Convert the ArrayBuffer to a string
-    const decoder = new TextDecoder('utf-8');
-    const decodedMessage = decoder.decode(message);
-    console.log('Received message:', decodedMessage);
-    ws.send(`You sent: ${decodedMessage}`);
-  },
-  close: (ws) => {
-    console.log('A client disconnected');
-  },
-});
-
-// Start the server
-app.listen(port, (token) => {
-  if (token) {
-    console.log(`uWebSockets Server started on port ${port}`);
-  } else {
-    console.error('Failed to start server');
-  }
-});
+export function createServer(): TemplatedApp {
+  return App().ws('/*', {
+    open: (ws) => {
+      console.log('A client connected');
+      ws.send('Welcome to the server!');
+    },
+    message: (ws, message) => {
+      // The ArrayBuffer is only valid during this callback, so decode it now.
+      const text = decoder.decode(message);
+      console.log('Received message:', text);
+      ws.send(`You sent: ${text}`);
+    },
+    close: () => {
+      console.log('A client disconnected');
+    },
+  });
+}
